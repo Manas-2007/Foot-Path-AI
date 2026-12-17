@@ -5,6 +5,7 @@
 ========================================= */
 
 /* Large laptop screens */
+@import "tailwindcss";
 @media (min-width: 1280px) {
 
   /* HERO */
