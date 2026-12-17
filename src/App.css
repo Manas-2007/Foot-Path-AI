@@ -1,0 +1,144 @@
+
+/* =========================================
+   FOOTPATHAI — RESPONSIVE TYPOGRAPHY
+   Desktop readability enhancement
+========================================= */
+
+/* Large laptop screens */
+@media (min-width: 1280px) {
+
+  /* HERO */
+  #top h1 {
+    font-size: 60px !important;
+    line-height: 1.13 !important;
+  }
+
+  #top h1 + p {
+    font-size: 16px !important;
+    line-height: 1.85 !important;
+  }
+
+  /* UPLOAD SECTION */
+  #upload h2 {
+    font-size: 34px !important;
+    line-height: 1.2 !important;
+  }
+
+  #upload h2 + p {
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+  }
+
+  #upload h3 {
+    font-size: 18px !important;
+  }
+
+  #upload aside p {
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+  }
+
+  /* RESULTS SECTION */
+  #analysis h2 {
+    font-size: 34px !important;
+    line-height: 1.2 !important;
+  }
+
+  #analysis h3 {
+    font-size: 18px !important;
+  }
+
+  #analysis h4 {
+    font-size: 17px !important;
+  }
+
+  /* Body and supporting text */
+  #upload .text-xs,
+  #analysis .text-xs {
+    font-size: 14px !important;
+  }
+
+  /* Small labels */
+  #upload [class*="text-[9px]"],
+  #analysis [class*="text-[9px]"] {
+    font-size: 11px !important;
+  }
+
+  #upload [class*="text-[10px]"],
+  #analysis [class*="text-[10px]"] {
+    font-size: 12px !important;
+  }
+
+  #upload [class*="text-[11px]"],
+  #analysis [class*="text-[11px]"] {
+    font-size: 13px !important;
+  }
+
+  /* Navbar */
+  header nav a {
+    font-size: 14px !important;
+  }
+}
+
+
+/* Extra-large desktop screens */
+@media (min-width: 1600px) {
+
+  /* Hero */
+  #top h1 {
+    font-size: 66px !important;
+    line-height: 1.12 !important;
+  }
+
+  #top h1 + p {
+    font-size: 17px !important;
+  }
+
+  /* Section headings */
+  #upload h2,
+  #analysis h2 {
+    font-size: 38px !important;
+  }
+
+  #upload h2 + p,
+  #analysis > div > div:first-child > p {
+    font-size: 17px !important;
+  }
+
+  /* Card headings */
+  #upload h3,
+  #analysis h3 {
+    font-size: 19px !important;
+  }
+
+  #analysis h4 {
+    font-size: 18px !important;
+  }
+
+  /* Body text */
+  #upload .text-xs,
+  #analysis .text-xs {
+    font-size: 15px !important;
+  }
+
+  /* Small labels */
+  #upload [class*="text-[9px]"],
+  #analysis [class*="text-[9px]"] {
+    font-size: 11px !important;
+  }
+
+  #upload [class*="text-[10px]"],
+  #analysis [class*="text-[10px]"] {
+    font-size: 12.5px !important;
+  }
+
+  #upload [class*="text-[11px]"],
+  #analysis [class*="text-[11px]"] {
+    font-size: 13.5px !important;
+  }
+
+  /* Navigation */
+  header nav a {
+    font-size: 15px !important;
+  }
+}
