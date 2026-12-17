@@ -6,9 +6,21 @@ export default function Hero({ Icon, theme }) {
   const muted = isDark ? "text-slate-400" : "text-slate-600";
 
   const features = [
-    { icon: "layers", label: "Damage segmentation" },
-    { icon: "accessibility", label: "Accessibility assessment" },
-    { icon: "shield", label: "Visual safety review" },
+    {
+      icon: "layers",
+      label: "Damage segmentation",
+      mobileLabel: "Damage mapping",
+    },
+    {
+      icon: "accessibility",
+      label: "Accessibility assessment",
+      mobileLabel: "Accessibility",
+    },
+    {
+      icon: "shield",
+      label: "Visual safety review",
+      mobileLabel: "Safety review",
+    },
   ];
 
   const steps = [
@@ -20,7 +32,7 @@ export default function Hero({ Icon, theme }) {
   return (
     <section
       id="top"
-      className="relative isolate overflow-hidden pb-14 pt-12 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-16"
+      className="hero-section relative isolate overflow-hidden pb-14 pt-12 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-16"
     >
       {/* Background effects */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -86,6 +98,233 @@ export default function Hero({ Icon, theme }) {
           animation: heroReveal .7s ease-out both;
         }
 
+        /* MOBILE ONLY: balanced layout */
+        @media (max-width: 639px) {
+
+          .hero-section {
+            padding-top: 28px !important;
+            padding-bottom: 32px !important;
+          }
+
+          /* Remove duplicate horizontal padding */
+          .hero-container {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            gap: 25px !important;
+          }
+
+          /* Hero content */
+          .hero-copy {
+            width: 100%;
+            text-align: left;
+          }
+
+          .hero-eyebrow {
+            margin-bottom: 19px !important;
+            max-width: 100%;
+            gap: 8px !important;
+            padding-top: 6px !important;
+            padding-bottom: 6px !important;
+            padding-left: 9px !important;
+            padding-right: 12px !important;
+          }
+
+          .hero-eyebrow span {
+            font-size: 10px !important;
+            letter-spacing: .09em !important;
+          }
+
+          /* Responsive heading */
+          .hero-title {
+            max-width: 100% !important;
+            font-size: clamp(33px, 8.5vw, 38px) !important;
+            line-height: 1.13 !important;
+            letter-spacing: -.045em !important;
+            overflow-wrap: normal;
+          }
+
+          /* Supporting description */
+          .hero-description {
+            margin-top: 16px !important;
+            max-width: 100% !important;
+            font-size: 14px !important;
+            line-height: 1.75 !important;
+          }
+
+          /* Side-by-side CTAs on suitable phones */
+          .hero-actions {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px !important;
+            margin-top: 23px !important;
+          }
+
+          .hero-actions a {
+            width: 100%;
+            min-width: 0;
+            min-height: 48px !important;
+            gap: 7px !important;
+            padding-left: 9px !important;
+            padding-right: 9px !important;
+            font-size: 12px !important;
+            white-space: nowrap;
+          }
+
+          .hero-actions a svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+          }
+
+          /* Compact assessment feature cards */
+          .hero-features {
+            margin-top: 25px !important;
+            padding-top: 19px !important;
+          }
+
+          .hero-features > p {
+            margin-bottom: 12px !important;
+            font-size: 10px !important;
+            letter-spacing: .13em !important;
+          }
+
+          .hero-feature-list {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 7px !important;
+          }
+
+          .hero-feature {
+            min-width: 0;
+            min-height: 84px;
+            flex-direction: column;
+            align-items: flex-start !important;
+            justify-content: center;
+            gap: 8px !important;
+            padding: 10px !important;
+            border: 1px solid ${isDark
+              ? "rgba(255,255,255,.08)"
+              : "rgba(124,58,237,.12)"};
+            border-radius: 12px;
+            background: ${isDark
+              ? "rgba(255,255,255,.025)"
+              : "rgba(255,255,255,.75)"};
+          }
+
+          .hero-feature-icon {
+            width: 28px !important;
+            height: 28px !important;
+            border-radius: 8px !important;
+          }
+
+          .hero-feature-label {
+            display: block;
+            font-size: 11px !important;
+            line-height: 1.35 !important;
+            white-space: normal;
+            overflow-wrap: anywhere;
+          }
+
+          .hero-feature-desktop {
+            display: none !important;
+          }
+
+          .hero-feature-mobile {
+            display: inline !important;
+          }
+
+          /* Illustration width */
+          .hero-visual {
+            width: 100%;
+            max-width: none !important;
+            margin: 0 !important;
+          }
+
+          .hero-visual-panel {
+            padding: 11px !important;
+            border-radius: 20px !important;
+            box-shadow: 0 15px 45px rgba(0,0,0,.10) !important;
+          }
+
+          .hero-visual-header {
+            margin-bottom: 12px !important;
+          }
+
+          .hero-visual-title {
+            font-size: 13px !important;
+          }
+
+          .hero-visual-subtitle {
+            font-size: 11px !important;
+          }
+
+          /* Illustration canvas */
+          .hero-canvas {
+            min-height: 190px !important;
+            border-radius: 15px !important;
+          }
+
+          .hero-canvas svg {
+            max-width: 100% !important;
+            max-height: 215px;
+          }
+
+          .hero-canvas-label {
+            max-width: calc(100% - 16px);
+            padding: 6px 8px !important;
+            gap: 5px !important;
+          }
+
+          .hero-canvas-label span {
+            font-size: 9px !important;
+          }
+
+          /* Workflow cards */
+          .hero-steps {
+            margin-top: 11px !important;
+            gap: 7px !important;
+          }
+
+          .hero-step {
+            padding: 9px !important;
+            border-radius: 10px !important;
+          }
+
+          .hero-step p:first-of-type {
+            font-size: 11px !important;
+          }
+
+          .hero-step p:last-of-type {
+            font-size: 10px !important;
+            line-height: 1.4 !important;
+          }
+
+          .hero-caption {
+            margin-top: 11px !important;
+            font-size: 10px !important;
+            line-height: 1.5 !important;
+          }
+        }
+
+        /* Very narrow phones */
+        @media (max-width: 380px) {
+          .hero-actions {
+            grid-template-columns: 1fr;
+          }
+
+          .hero-actions a {
+            font-size: 13px !important;
+          }
+
+          .hero-feature {
+            padding: 8px !important;
+          }
+
+          .hero-feature-label {
+            font-size: 10px !important;
+          }
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .hero-float,
           .hero-scan,
@@ -96,20 +335,20 @@ export default function Hero({ Icon, theme }) {
         }
       `}</style>
 
-      <div className="relative mx-auto grid max-w-[1500px] items-center gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 lg:px-10 xl:gap-14">
+      <div className="hero-container relative mx-auto grid max-w-[1500px] items-center gap-10 px-0 sm:gap-12 sm:px-6 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 lg:px-10 xl:gap-14">
 
         {/* LEFT: HERO CONTENT */}
-        <div className="hero-reveal relative z-10 min-w-0">
+        <div className="hero-copy hero-reveal relative z-10 min-w-0">
 
           {/* Eyebrow */}
           <div
-            className={`mb-6 inline-flex items-center gap-2.5 rounded-full border py-2 pl-2.5 pr-3.5 ${
+            className={`hero-eyebrow mb-6 inline-flex items-center gap-2.5 rounded-full border py-2 pl-2.5 pr-3.5 ${
               isDark
                 ? "border-violet-400/20 bg-violet-400/[0.06] text-violet-200"
                 : "border-violet-200 bg-white/80 text-violet-700 shadow-sm"
             }`}
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-violet-500/15">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-500/15">
               <Icon name="sparkles" size={15} />
             </span>
 
@@ -117,12 +356,12 @@ export default function Hero({ Icon, theme }) {
               AI-powered urban intelligence
             </span>
 
-            <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400" />
           </div>
 
           {/* Main heading */}
           <h1
-            className={`max-w-3xl text-[38px] font-medium leading-[1.16] tracking-[-0.045em] sm:text-[48px] sm:leading-[1.13] lg:text-[56px] xl:text-[60px] ${heading}`}
+            className={`hero-title max-w-3xl text-[38px] font-medium leading-[1.16] tracking-[-0.045em] sm:text-[48px] sm:leading-[1.13] lg:text-[56px] xl:text-[60px] ${heading}`}
           >
             Rethinking the
             <span className="block">way cities care for</span>
@@ -133,7 +372,7 @@ export default function Hero({ Icon, theme }) {
 
           {/* Description */}
           <p
-            className={`mt-5 max-w-[570px] text-sm leading-7 sm:mt-6 sm:text-[15px] sm:leading-8 lg:text-base ${muted}`}
+            className={`hero-description mt-5 max-w-[570px] text-sm leading-7 sm:mt-6 sm:text-[15px] sm:leading-8 lg:text-base ${muted}`}
           >
             Bringing computer vision to pedestrian infrastructure. Analyse
             visible footpath damage, assess accessibility and turn street-level
@@ -141,7 +380,7 @@ export default function Hero({ Icon, theme }) {
           </p>
 
           {/* CTA buttons */}
-          <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
+          <div className="hero-actions mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
             <a
               href="#upload"
               className="group relative inline-flex min-h-[49px] items-center justify-center gap-3 overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 px-6 text-sm font-medium text-white shadow-[0_8px_28px_rgba(124,58,237,.23)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(124,58,237,.38)]"
@@ -149,9 +388,7 @@ export default function Hero({ Icon, theme }) {
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
 
               <Icon name="image" size={18} />
-
               <span className="relative">Start assessment</span>
-
               <Icon name="arrow" size={16} />
             </a>
 
@@ -170,7 +407,7 @@ export default function Hero({ Icon, theme }) {
 
           {/* Feature strip */}
           <div
-            className={`mt-9 border-t pt-6 sm:mt-10 ${
+            className={`hero-features mt-9 border-t pt-6 sm:mt-10 ${
               isDark ? "border-white/[0.08]" : "border-slate-200"
             }`}
           >
@@ -182,18 +419,24 @@ export default function Hero({ Icon, theme }) {
               Three assessment areas
             </p>
 
-            <div className="flex flex-wrap gap-x-5 gap-y-3 sm:gap-x-6">
+            <div className="hero-feature-list flex flex-wrap gap-x-5 gap-y-3 sm:gap-x-6">
               {features.map((feature) => (
                 <div
                   key={feature.label}
-                  className="flex items-center gap-2.5"
+                  className="hero-feature flex items-center gap-2.5"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 text-violet-500">
+                  <span className="hero-feature-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-500/10 text-violet-500">
                     <Icon name={feature.icon} size={17} />
                   </span>
 
-                  <span className={`text-xs font-medium sm:text-[13px] ${muted}`}>
-                    {feature.label}
+                  <span className={`hero-feature-label text-xs font-medium sm:text-[13px] ${muted}`}>
+                    <span className="hero-feature-desktop">
+                      {feature.label}
+                    </span>
+
+                    <span className="hero-feature-mobile hidden">
+                      {feature.mobileLabel}
+                    </span>
                   </span>
                 </div>
               ))}
@@ -203,7 +446,7 @@ export default function Hero({ Icon, theme }) {
 
         {/* RIGHT: VISUAL ILLUSTRATION */}
         <div
-          className="hero-reveal relative mx-auto w-full max-w-[540px] lg:max-w-none"
+          className="hero-visual hero-reveal relative mx-auto w-full max-w-[540px] lg:max-w-none"
           style={{ animationDelay: ".12s" }}
         >
           <div className="pointer-events-none absolute -inset-8 rounded-full bg-violet-500/[0.09] blur-[85px]" />
@@ -224,7 +467,6 @@ export default function Hero({ Icon, theme }) {
               <span className={`block text-xs font-medium ${heading}`}>
                 Image segmentation
               </span>
-
               <span className={`mt-1 block text-[11px] ${muted}`}>
                 Pixel-level visual analysis
               </span>
@@ -248,7 +490,6 @@ export default function Hero({ Icon, theme }) {
               <span className={`block text-xs font-medium ${heading}`}>
                 Visual assessment
               </span>
-
               <span className={`mt-1 block text-[11px] ${muted}`}>
                 Evidence-based review
               </span>
@@ -257,25 +498,24 @@ export default function Hero({ Icon, theme }) {
 
           {/* Main illustration panel */}
           <div
-            className={`relative overflow-hidden rounded-[25px] border p-3 shadow-[0_25px_80px_rgba(0,0,0,.13)] transition-all duration-500 hover:-translate-y-1 sm:rounded-[28px] sm:p-5 ${
+            className={`hero-visual-panel relative overflow-hidden rounded-[25px] border p-3 shadow-[0_25px_80px_rgba(0,0,0,.13)] transition-all duration-500 hover:-translate-y-1 sm:rounded-[28px] sm:p-5 ${
               isDark
                 ? "border-white/[0.10] bg-gradient-to-br from-[#19172f] via-[#111426] to-[#101426]"
                 : "border-slate-200 bg-gradient-to-br from-white via-violet-50/70 to-indigo-50 shadow-[0_25px_80px_rgba(99,102,241,.10)]"
             }`}
           >
             {/* Panel header */}
-            <div className="relative z-10 mb-4 flex items-center justify-between gap-3 px-1 sm:mb-5">
+            <div className="hero-visual-header relative z-10 mb-4 flex items-center justify-between gap-3 px-1 sm:mb-5">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-lg shadow-violet-900/20">
                   <Icon name="walk" size={21} />
                 </div>
 
                 <div className="min-w-0">
-                  <p className={`text-sm font-medium ${heading}`}>
+                  <p className={`hero-visual-title text-sm font-medium ${heading}`}>
                     FootPathAI Vision
                   </p>
-
-                  <p className={`mt-1 text-xs ${muted}`}>
+                  <p className={`hero-visual-subtitle mt-1 text-xs ${muted}`}>
                     Computer vision workspace
                   </p>
                 </div>
@@ -294,7 +534,7 @@ export default function Hero({ Icon, theme }) {
 
             {/* Illustration canvas */}
             <div
-              className={`relative overflow-hidden rounded-[19px] border ${
+              className={`hero-canvas relative overflow-hidden rounded-[19px] border ${
                 isDark
                   ? "border-white/[0.08] bg-[#090D1B]"
                   : "border-violet-100 bg-[#F7F5FF]"
@@ -321,7 +561,6 @@ export default function Hero({ Icon, theme }) {
 
                 <div className="absolute h-[150px] w-[150px] rounded-full border border-dashed border-indigo-400/25 sm:h-[190px] sm:w-[190px]" />
 
-                {/* Footpath illustration */}
                 <svg
                   viewBox="0 0 460 310"
                   className="relative z-10 h-full w-full max-w-[400px] sm:max-w-[430px]"
@@ -435,7 +674,7 @@ export default function Hero({ Icon, theme }) {
 
                 {/* Canvas labels */}
                 <div
-                  className={`absolute bottom-3 left-3 flex items-center gap-2 rounded-lg border px-3 py-2 backdrop-blur-xl ${
+                  className={`hero-canvas-label absolute bottom-3 left-3 flex items-center gap-2 rounded-lg border px-3 py-2 backdrop-blur-xl ${
                     isDark
                       ? "border-white/10 bg-[#111426]/90 text-slate-300"
                       : "border-slate-200 bg-white/95 text-slate-600"
@@ -448,7 +687,7 @@ export default function Hero({ Icon, theme }) {
                 </div>
 
                 <div
-                  className={`absolute right-3 top-3 flex items-center gap-2 rounded-lg border px-3 py-2 backdrop-blur-xl ${
+                  className={`hero-canvas-label absolute right-3 top-3 flex items-center gap-2 rounded-lg border px-3 py-2 backdrop-blur-xl ${
                     isDark
                       ? "border-violet-400/20 bg-violet-500/10 text-violet-200"
                       : "border-violet-200 bg-white/95 text-violet-700"
@@ -463,11 +702,11 @@ export default function Hero({ Icon, theme }) {
             </div>
 
             {/* Workflow cards */}
-            <div className="mt-4 grid grid-cols-3 gap-2 sm:mt-5 sm:gap-3">
+            <div className="hero-steps mt-4 grid grid-cols-3 gap-2 sm:mt-5 sm:gap-3">
               {steps.map(([number, title, description]) => (
                 <div
                   key={number}
-                  className={`rounded-xl border p-3 transition-all duration-300 hover:-translate-y-1 sm:p-3.5 ${
+                  className={`hero-step rounded-xl border p-3 transition-all duration-300 hover:-translate-y-1 sm:p-3.5 ${
                     isDark
                       ? "border-white/[0.07] bg-white/[0.025] hover:bg-white/[0.055]"
                       : "border-slate-200 bg-white/85 hover:bg-white"
@@ -481,9 +720,7 @@ export default function Hero({ Icon, theme }) {
                     <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
                   </div>
 
-                  <p
-                    className={`mt-2 text-xs font-medium sm:text-[13px] ${heading}`}
-                  >
+                  <p className={`mt-2 text-xs font-medium sm:text-[13px] ${heading}`}>
                     {title}
                   </p>
 
@@ -494,7 +731,7 @@ export default function Hero({ Icon, theme }) {
               ))}
             </div>
 
-            <p className={`mt-4 text-center text-[11px] ${muted}`}>
+            <p className={`hero-caption mt-4 text-center text-[11px] ${muted}`}>
               Illustrative interface · Actual AI results appear after analysis
             </p>
           </div>

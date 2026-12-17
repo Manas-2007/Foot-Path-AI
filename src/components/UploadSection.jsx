@@ -102,7 +102,7 @@ export default function UploadSection({
       <div className="upload-entrance">
 
         {/* SECTION HEADER */}
-        <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:mb-8">
+        <div className="mb-7 flex flex-col justify-between gap-4 sm:mb-8 sm:flex-row sm:items-end">
           <div>
             <div className="mb-3 flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-violet-500" />
@@ -111,15 +111,11 @@ export default function UploadSection({
               </p>
             </div>
 
-            <h2
-              className={`text-[25px] font-semibold tracking-tight leading-tight sm:text-[30px] lg:text-[34px] ${heading}`}
-            >
+            <h2 className={`text-[25px] font-semibold tracking-tight leading-tight sm:text-[30px] lg:text-[34px] ${heading}`}>
               Upload your footpath image
             </h2>
 
-            <p
-              className={`mt-2 max-w-2xl text-sm leading-7 sm:text-[15px] ${secondary}`}
-            >
+            <p className={`mt-2 max-w-2xl text-sm leading-7 sm:text-[15px] ${secondary}`}>
               Select a photograph to begin the visual assessment of footpath
               damage, accessibility and pedestrian safety.
             </p>
@@ -164,8 +160,6 @@ export default function UploadSection({
                       : "border-violet-200 bg-gradient-to-br from-violet-50/80 via-white to-indigo-50/60 hover:border-violet-400"
                 }`}
               >
-
-                {/* Decorative grid */}
                 <div
                   className="pointer-events-none absolute inset-0 opacity-[0.15]"
                   style={{
@@ -177,12 +171,9 @@ export default function UploadSection({
                   }}
                 />
 
-                {/* Hover glow */}
                 <div
                   className={`pointer-events-none absolute -left-10 -top-10 h-48 w-48 rounded-full bg-violet-500/10 blur-[65px] transition-opacity duration-300 ${
-                    dragActive
-                      ? "opacity-100"
-                      : "opacity-0 group-hover:opacity-100"
+                    dragActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
                   }`}
                 />
 
@@ -196,13 +187,10 @@ export default function UploadSection({
                 />
 
                 {preview ? (
-                  /* IMAGE PREVIEW */
                   <div className="relative z-10 w-full max-w-[540px]">
-
                     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <span className="h-2 w-2 rounded-full bg-emerald-400" />
-
                         <span className="text-xs font-medium text-emerald-500 sm:text-[13px]">
                           Image selected successfully
                         </span>
@@ -238,7 +226,6 @@ export default function UploadSection({
                         <button
                           type="button"
                           onClick={openFilePicker}
-                          title="Replace image"
                           aria-label="Replace uploaded image"
                           className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black/65 text-white backdrop-blur-xl transition hover:bg-violet-600"
                         >
@@ -248,7 +235,6 @@ export default function UploadSection({
                         <button
                           type="button"
                           onClick={onRemove}
-                          title="Remove image"
                           aria-label="Remove uploaded image"
                           className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black/65 text-white backdrop-blur-xl transition hover:bg-rose-600"
                         >
@@ -257,7 +243,6 @@ export default function UploadSection({
                       </div>
                     </div>
 
-                    {/* File details */}
                     <div
                       className={`mt-4 flex items-center gap-3 rounded-xl border p-3.5 text-left ${
                         isDark
@@ -270,9 +255,7 @@ export default function UploadSection({
                       </span>
 
                       <div className="min-w-0 flex-1">
-                        <p
-                          className={`truncate text-sm font-medium ${heading}`}
-                        >
+                        <p className={`truncate text-sm font-medium ${heading}`}>
                           {file?.name || "Uploaded image"}
                         </p>
 
@@ -289,9 +272,7 @@ export default function UploadSection({
                     </div>
                   </div>
                 ) : (
-                  /* EMPTY UPLOAD STATE */
                   <div className="relative z-10 flex max-w-md flex-col items-center">
-
                     <div className="upload-glow relative mb-6">
                       <div
                         className={`flex h-[76px] w-[76px] items-center justify-center rounded-[25px] border shadow-xl transition-transform duration-500 group-hover:scale-105 ${
@@ -308,15 +289,11 @@ export default function UploadSection({
                       </span>
                     </div>
 
-                    <h3
-                      className={`text-base font-semibold leading-snug sm:text-xl ${heading}`}
-                    >
+                    <h3 className={`text-base font-semibold leading-snug sm:text-xl ${heading}`}>
                       Drop your footpath image here
                     </h3>
 
-                    <p
-                      className={`mt-3 max-w-sm text-sm leading-7 ${secondary}`}
-                    >
+                    <p className={`mt-3 max-w-sm text-sm leading-7 ${secondary}`}>
                       Drag and drop a photograph from your device, or browse
                       your files to get started.
                     </p>
@@ -328,17 +305,10 @@ export default function UploadSection({
                     >
                       <Icon name="image" size={18} />
                       Browse images
-
-                      <Icon
-                        name="arrow"
-                        size={15}
-                        className="transition-transform group-hover:translate-x-1"
-                      />
+                      <Icon name="arrow" size={15} />
                     </button>
 
-                    <div
-                      className={`mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs ${secondary}`}
-                    >
+                    <div className={`mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs ${secondary}`}>
                       <span>JPG / PNG</span>
                       <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
                       <span>Maximum 15 MB</span>
@@ -348,15 +318,12 @@ export default function UploadSection({
                   </div>
                 )}
 
-                {/* Drag overlay */}
                 {dragActive && (
                   <div className="pointer-events-none absolute inset-2 z-20 flex flex-col items-center justify-center rounded-2xl border-2 border-violet-400 bg-[#15102A]/90 text-white backdrop-blur-xl">
                     <Icon name="upload" size={38} />
-
                     <p className="mt-4 text-base font-medium">
                       Drop image to upload
                     </p>
-
                     <p className="mt-2 text-sm text-violet-200">
                       Release to select your image
                     </p>
@@ -364,7 +331,6 @@ export default function UploadSection({
                 )}
               </div>
 
-              {/* Status message */}
               {message && (
                 <div
                   role="status"
@@ -381,7 +347,7 @@ export default function UploadSection({
               )}
             </div>
 
-            {/* RIGHT: IMAGE GUIDELINES */}
+            {/* RIGHT: GUIDELINES */}
             <aside
               className={`flex flex-col border-t p-5 sm:p-7 lg:border-l lg:border-t-0 ${
                 isDark
@@ -389,7 +355,6 @@ export default function UploadSection({
                   : "border-slate-200 bg-slate-50/60"
               }`}
             >
-              {/* Guidelines heading */}
               <div className="flex items-center gap-3">
                 <span
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
@@ -405,46 +370,67 @@ export default function UploadSection({
                   <h3 className={`text-base font-semibold ${heading}`}>
                     Image guidelines
                   </h3>
-
                   <p className={`mt-1 text-xs ${secondary}`}>
                     Prepare your image for analysis
                   </p>
                 </div>
               </div>
 
-              {/* Guidelines list */}
-              <div className="mt-7 space-y-6">
+              {/* MOBILE: 2-COLUMN GRID | DESKTOP: ORIGINAL VERTICAL LIST */}
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:gap-4 lg:grid-cols-1 lg:gap-6">
                 {guidelines.map((item, index) => (
-                  <div key={item.number} className="group flex gap-3.5">
-                    <div className="relative flex shrink-0 flex-col items-center">
+                  <div
+                    key={item.number}
+                    className={`group min-w-0 rounded-xl border p-3 transition-colors duration-200 sm:p-4 lg:flex lg:gap-3.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 ${
+                      isDark
+                        ? "border-white/[0.07] bg-white/[0.025] hover:bg-white/[0.05]"
+                        : "border-slate-200 bg-white/80 hover:bg-white lg:bg-transparent"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 lg:relative lg:flex-col lg:gap-0">
                       <span
-                        className={`flex h-9 w-9 items-center justify-center rounded-xl border text-xs font-medium transition-colors duration-300 ${
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-[11px] font-medium sm:h-9 sm:w-9 sm:text-xs ${
                           isDark
-                            ? "border-violet-400/15 bg-violet-500/[0.07] text-violet-300 group-hover:bg-violet-500/20"
-                            : "border-violet-200 bg-white text-violet-600 group-hover:bg-violet-50"
+                            ? "border-violet-400/15 bg-violet-500/[0.07] text-violet-300"
+                            : "border-violet-200 bg-violet-50 text-violet-600"
                         }`}
                       >
                         {item.number}
                       </span>
 
+                      {/* Mobile title */}
+                      <p
+                        className={`min-w-0 text-xs font-semibold leading-5 sm:text-[13px] lg:hidden ${
+                          isDark ? "text-slate-200" : "text-slate-800"
+                        }`}
+                      >
+                        {item.title}
+                      </p>
+
+                      {/* Original desktop connector */}
                       {index !== guidelines.length - 1 && (
                         <span
-                          className={`absolute top-11 h-4 w-px ${
+                          className={`absolute left-[17px] top-10 hidden h-5 w-px lg:block ${
                             isDark ? "bg-white/10" : "bg-slate-200"
                           }`}
                         />
                       )}
                     </div>
 
-                    <div className="min-w-0 pt-0.5">
+                    <div className="mt-2 min-w-0 lg:mt-0 lg:pt-0.5">
+                      {/* Desktop title */}
                       <p
-                        className={`text-sm font-medium ${heading}`}
+                        className={`hidden text-sm font-medium lg:block ${
+                          isDark ? "text-slate-200" : "text-slate-800"
+                        }`}
                       >
                         {item.title}
                       </p>
 
                       <p
-                        className={`mt-1.5 text-xs leading-6 sm:text-[13px] ${secondary}`}
+                        className={`text-xs leading-5 sm:text-[13px] sm:leading-6 ${
+                          isDark ? "text-slate-400" : "text-slate-500"
+                        }`}
                       >
                         {item.description}
                       </p>
@@ -455,7 +441,7 @@ export default function UploadSection({
 
               {/* Information note */}
               <div
-                className={`mt-8 rounded-xl border p-4 sm:mt-auto ${
+                className={`mt-5 rounded-xl border p-4 sm:mt-6 lg:mt-auto ${
                   isDark
                     ? "border-violet-400/15 bg-violet-500/[0.06]"
                     : "border-violet-100 bg-violet-50/80"
@@ -463,7 +449,6 @@ export default function UploadSection({
               >
                 <div className="flex items-center gap-2">
                   <Icon name="sparkles" size={17} className="text-violet-500" />
-
                   <span
                     className={`text-sm font-medium ${
                       isDark ? "text-violet-200" : "text-violet-800"
@@ -509,7 +494,6 @@ export default function UploadSection({
                 <p className={`text-sm font-medium ${heading}`}>
                   Ready for visual assessment?
                 </p>
-
                 <p className={`mt-1 text-xs leading-5 ${secondary}`}>
                   Real analysis will begin when the verified AI backend is connected.
                 </p>
@@ -524,17 +508,11 @@ export default function UploadSection({
             >
               <Icon name="scan" size={18} />
               Analyse footpath
-
-              <Icon
-                name="arrow"
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
+              <Icon name="arrow" size={16} />
             </button>
           </div>
         </div>
 
-        {/* Bottom information */}
         <p className={`mt-5 text-center text-xs leading-6 ${secondary}`}>
           Supported formats: JPG, JPEG and PNG. Only one image is processed at a time.
         </p>
