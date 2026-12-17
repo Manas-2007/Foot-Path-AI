@@ -7,6 +7,8 @@ export default function UploadSection({
   file,
   preview,
   message,
+  messageType = "info",
+  isAnalyzing = false,
   onFileChange,
   onRemove,
   onAnalyze,
@@ -47,18 +49,41 @@ export default function UploadSection({
   ];
 
   const openFilePicker = () => {
+    if (isAnalyzing) return;
     inputRef.current?.click();
   };
 
   const handleDrop = (event) => {
     event.preventDefault();
     setDragActive(false);
+
+    if (isAnalyzing) return;
+
     onFileChange(event.dataTransfer.files?.[0]);
   };
 
   const handleFileInput = (event) => {
+    if (isAnalyzing) {
+      event.target.value = "";
+      return;
+    }
+
     onFileChange(event.target.files?.[0]);
     event.target.value = "";
+  };
+
+  const messageStyles = {
+    error: isDark
+      ? "border-rose-400/20 bg-rose-400/[0.06] text-rose-200"
+      : "border-rose-200 bg-rose-50 text-rose-800",
+
+    success: isDark
+      ? "border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-200"
+      : "border-emerald-200 bg-emerald-50 text-emerald-800",
+
+    info: isDark
+      ? "border-amber-400/20 bg-amber-400/[0.06] text-amber-200"
+      : "border-amber-200 bg-amber-50 text-amber-800",
   };
 
   return (
@@ -145,7 +170,7 @@ export default function UploadSection({
                 onDrop={handleDrop}
                 onDragOver={(event) => {
                   event.preventDefault();
-                  setDragActive(true);
+                  if (!isAnalyzing) setDragActive(true);
                 }}
                 onDragLeave={(event) => {
                   if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -184,6 +209,7 @@ export default function UploadSection({
                   className="hidden"
                   onChange={handleFileInput}
                   aria-label="Select footpath image"
+                  disabled={isAnalyzing}
                 />
 
                 {preview ? (
@@ -226,8 +252,9 @@ export default function UploadSection({
                         <button
                           type="button"
                           onClick={openFilePicker}
+                          disabled={isAnalyzing}
                           aria-label="Replace uploaded image"
-                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black/65 text-white backdrop-blur-xl transition hover:bg-violet-600"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black/65 text-white backdrop-blur-xl transition hover:bg-violet-600 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <Icon name="image" size={17} />
                         </button>
@@ -235,8 +262,9 @@ export default function UploadSection({
                         <button
                           type="button"
                           onClick={onRemove}
+                          disabled={isAnalyzing}
                           aria-label="Remove uploaded image"
-                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black/65 text-white backdrop-blur-xl transition hover:bg-rose-600"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black/65 text-white backdrop-blur-xl transition hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <Icon name="close" size={17} />
                         </button>
@@ -301,7 +329,8 @@ export default function UploadSection({
                     <button
                       type="button"
                       onClick={openFilePicker}
-                      className="group mt-6 inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-7 text-sm font-medium text-white shadow-[0_7px_24px_rgba(124,58,237,.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(124,58,237,.35)]"
+                      disabled={isAnalyzing}
+                      className="group mt-6 inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-7 text-sm font-medium text-white shadow-[0_7px_24px_rgba(124,58,237,.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(124,58,237,.35)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Icon name="image" size={18} />
                       Browse images
@@ -331,17 +360,19 @@ export default function UploadSection({
                 )}
               </div>
 
+              {/* API STATUS MESSAGE */}
               {message && (
                 <div
-                  role="status"
+                  role={messageType === "error" ? "alert" : "status"}
                   aria-live="polite"
                   className={`mt-4 flex items-start gap-3 rounded-xl border px-4 py-3.5 text-sm leading-6 ${
-                    isDark
-                      ? "border-amber-400/20 bg-amber-400/[0.06] text-amber-200"
-                      : "border-amber-200 bg-amber-50 text-amber-800"
+                    messageStyles[messageType] || messageStyles.info
                   }`}
                 >
-                  <Icon name="info" size={18} />
+                  <Icon
+                    name={messageType === "error" ? "alert" : "info"}
+                    size={18}
+                  />
                   <span>{message}</span>
                 </div>
               )}
@@ -495,7 +526,7 @@ export default function UploadSection({
                   Ready for visual assessment?
                 </p>
                 <p className={`mt-1 text-xs leading-5 ${secondary}`}>
-                  Real analysis will begin when the verified AI backend is connected.
+                  Your image will be analysed by the FootPathAI model.
                 </p>
               </div>
             </div>
@@ -503,12 +534,19 @@ export default function UploadSection({
             <button
               type="button"
               onClick={onAnalyze}
-              disabled={!file}
+              disabled={!file || isAnalyzing}
+              aria-busy={isAnalyzing}
               className="group inline-flex min-h-[49px] w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-6 text-sm font-medium text-white shadow-[0_7px_24px_rgba(124,58,237,.2)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(124,58,237,.35)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 sm:w-auto"
             >
-              <Icon name="scan" size={18} />
-              Analyse footpath
-              <Icon name="arrow" size={16} />
+              <Icon
+                name="scan"
+                size={18}
+                className={isAnalyzing ? "animate-spin" : ""}
+              />
+
+              {isAnalyzing ? "Analysing..." : "Analyse footpath"}
+
+              {!isAnalyzing && <Icon name="arrow" size={16} />}
             </button>
           </div>
         </div>

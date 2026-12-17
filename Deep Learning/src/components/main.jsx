@@ -144,9 +144,16 @@ function Icon({ name, size = 20, className = "" }) {
 export default function FootPathDashboard({
   theme,
   onToggleTheme,
+
   file,
   preview,
   message,
+  messageType,
+
+  isAnalyzing,
+  analysis,
+
+  onDownloadReport,
   onFileChange,
   onRemove,
   onAnalyze,
@@ -248,6 +255,8 @@ export default function FootPathDashboard({
             file={file}
             preview={preview}
             message={message}
+            messageType={messageType}
+            isAnalyzing={isAnalyzing}
             onFileChange={onFileChange}
             onRemove={onRemove}
             onAnalyze={onAnalyze}
@@ -257,6 +266,9 @@ export default function FootPathDashboard({
             Icon={Icon}
             theme={theme}
             preview={preview}
+            analysis={analysis}
+            isAnalyzing={isAnalyzing}
+            onDownloadReport={onDownloadReport}
           />
 
         </main>
